@@ -1,30 +1,56 @@
 <template>
   <div id="app">
-    <navbar v-show="isNav"></navbar>
-    <v-touch 
-        v-on:swipeleft="onSwipeLeft" 
-        v-on:swiperight="onSwipeRight" 
-        :priority="1">
-        <router-view></router-view>
-      </v-touch>
+    <div class="app-wrapper">
+      <div class="app-content" :style="scaleStyle">
+        <navbar v-show="isNav"></navbar>
+        <v-touch 
+            v-on:swipeleft="onSwipeLeft" 
+            v-on:swiperight="onSwipeRight" 
+            :priority="1">
+            <router-view></router-view>
+          </v-touch>
+      </div>
+    </div>
   </div>
 </template>
 <script>
 import navbar from './components/navBar.vue'
 export default {
+  data () {
+    return {
+      scale: 1,
+      designWidth: 375,
+      designHeight: 667
+    }
+  },
   computed: {
     isNav () {
       return this.$store.state.isNav
+    },
+    scaleStyle () {
+      return {
+        transform: `scale(${this.scale})`,
+        transformOrigin: 'top left',
+        width: this.designWidth + 'px',
+        height: this.designHeight + 'px'
+      }
     }
   },
   methods: {
+    calculateScale () {
+      const windowWidth = window.innerWidth
+      const windowHeight = window.innerHeight
+      const scaleX = windowWidth / this.designWidth
+      const scaleY = windowHeight / this.designHeight
+      this.scale = Math.min(scaleX, scaleY)
+    },
     onSwipeLeft () {
       let index = 1
       let next = ''
       if (this.$route.name != null ) {
-        index = +this.$route.path[5]    //强制类型转换
+        index = +this.$route.path[5]
         index < 3 ? next = '/main' + (index + 1):(next = '/main3')
-        this.$router.push(next)     //路由定向到next页面
+        this.$router.push(next)
       }
     },
     onSwipeRight () {
@@ -48,6 +74,13 @@ export default {
         this.$store.dispatch('isNav')
       }
     }
+  },
+  mounted () {
+    this.calculateScale()
+    window.addEventListener('resize', this.calculateScale)
+  },
+  beforeDestroy () {
+    window.removeEventListener('resize', this.calculateScale)
   }
 }
 </script>
@@ -55,4 +88,22 @@ export default {
 *
   margin 0
   padding 0
+
+#app
+  width 100vw
+  height 100vh
+  overflow hidden
+
+.app-wrapper
+  width 100%
+  height 100%
+  display flex
+  justify-content center
+  align-items center
+  background #f5f8fa
+
+.app-content
+  position relative
+  overflow hidden
+  background #fff
 </style>

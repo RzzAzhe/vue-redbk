@@ -37,12 +37,20 @@ export default {
     }
   },
   methods: {
+    setHtmlFontSize () {
+      const html = document.documentElement
+      html.style.fontSize = (this.designWidth / 10) + 'px'
+    },
     calculateScale () {
       const windowWidth = window.innerWidth
       const windowHeight = window.innerHeight
       const scaleX = windowWidth / this.designWidth
       const scaleY = windowHeight / this.designHeight
-      this.scale = Math.min(scaleX, scaleY)
+      this.scale = Math.min(scaleX, scaleY, 1)
+    },
+    onResize () {
+      this.setHtmlFontSize()
+      this.calculateScale()
     },
     onSwipeLeft () {
       let index = 1
@@ -76,16 +84,25 @@ export default {
     }
   },
   mounted () {
-    this.calculateScale()
-    window.addEventListener('resize', this.calculateScale)
+    setTimeout(() => {
+      this.onResize()
+    }, 500)
+    window.addEventListener('resize', this.onResize)
   },
   beforeDestroy () {
-    window.removeEventListener('resize', this.calculateScale)
+    window.removeEventListener('resize', this.onResize)
   }
 }
 </script>
 <style lang="stylus" rel="stylesheet/stylus">
 *
+  margin 0
+  padding 0
+
+html, body
+  width 100vw
+  height 100vh
+  overflow hidden
   margin 0
   padding 0
 

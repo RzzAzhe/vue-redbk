@@ -6,9 +6,12 @@
     <div class="app">
       <div class="nav">
         <div class="nav_left">
-          <!-- <div class="img"> -->
-          <img src="../assets/wm.png" @click="popupVisible = true">
-          <!-- </div> -->
+          <button class="menu-btn" @click="popupVisible = true" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <img src="../assets/wm.png">
         </div>
         <div class="nav_center">
           <ul class="nav_tab">
@@ -63,7 +66,8 @@ export default {
   padding 0
   .navbar
     .mint-popup-left
-      width 65%
+      width 320px
+      max-width 30%
       height 100%
   .app
     width 100%
@@ -81,6 +85,28 @@ export default {
         flex 1
         padding-top 0.37rem
         text-align center
+        display flex
+        align-items center
+        justify-content flex-start
+        padding-left 1rem
+        .menu-btn
+          display flex
+          flex-direction column
+          justify-content space-between
+          width 30px
+          height 24px
+          cursor pointer
+          margin-right 15px
+          background transparent
+          border none
+          padding 0
+          outline none
+          span
+            width 100%
+            height 3px
+            background #333
+            border-radius 2px
+            transition all 0.3s ease
         img 
           width 0.76rem
           height 0.76rem
